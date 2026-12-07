@@ -312,22 +312,3 @@ Add TLS and authenticated users, per-user permissions, configurable storage quot
 2. IETF, RFC 9293, *Transmission Control Protocol (TCP)*, 2022.
 3. IETF, RFC 791, *Internet Protocol*, 1981.
 4. NIST, FIPS PUB 180-4, *Secure Hash Standard (SHS)*, SHA-256.
-
-## Viva questions and answers
-
-1. **What is TCP?** A connection-oriented transport protocol that provides an ordered, reliable byte stream.
-2. **Why use TCP for file transfer?** It retransmits lost data and presents ordered bytes to the application, simplifying transfer correctness.
-3. **What is the role of `ServerSocket`?** It listens on a local port and accepts incoming TCP connections.
-4. **What does `accept()` return?** A new connected `Socket` for communicating with one client.
-5. **How does the client connect?** `new Socket(host, port)` opens a TCP connection to the server.
-6. **Does one `read()` always return a complete message?** No. TCP has no application message boundaries; reads may return partial data.
-7. **How does NetFile frame file data?** It sends a 64-bit length and then reads/writes exactly that number of raw bytes.
-8. **Why use buffered streams?** They reduce costly small I/O operations while preserving the ordered byte stream.
-9. **How are multiple clients supported?** The server submits each accepted socket to a fixed-size `ExecutorService` thread pool.
-10. **How are large files handled?** They are streamed through a fixed 64 KiB buffer rather than loaded into memory.
-11. **How is a zero-length file transferred?** Its length is zero, so there are no body bytes; its SHA-256 is still checked.
-12. **What does SHA-256 provide here?** A digest used to detect content changes or corruption during a transfer.
-13. **Does SHA-256 encrypt the file?** No. It is a hash function, not encryption.
-14. **How is path traversal prevented?** Only a single safe filename component is accepted; separators and invalid characters are rejected, and the normalized path is checked to remain directly under storage.
-15. **How does Java socket code relate to C sockets?** It provides analogous networking operations through Java objects; this project does not invoke low-level C socket functions.
-16. **What is the purpose of `EXIT`?** It sends a final protocol command and response so the server can end the session cleanly.
