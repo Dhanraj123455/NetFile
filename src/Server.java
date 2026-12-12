@@ -41,7 +41,7 @@ public final class Server {
     private static void start(int port, Path storage) throws IOException {
         ExecutorService clients = Executors.newFixedThreadPool(CLIENT_THREAD_COUNT);
         try (ServerSocket serverSocket = new ServerSocket(port)) {
-            System.out.println("NetFile server listening on port " + port);
+            System.out.println("NetFile server creates listening on port " + port);
             System.out.println("Storage directory: " + storage);
             while (!serverSocket.isClosed()) {
                 try {
